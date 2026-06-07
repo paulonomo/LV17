@@ -1,0 +1,154 @@
+#include <iostream>
+#include <cstring>
+#include <string>
+
+using namespace std;
+//Paulo Nomo Nemi, 1.RM
+void a_palindrom();
+void b_rijeci(); 
+void c_samoglasnici();
+void d_cambridge();
+void e_kratica();
+void f_ovce();
+
+int main()
+{
+	//a_palindrom();
+	//b_rijeci();
+	//c_samoglasnici();
+	//d_cambridge();
+	//e_kratica();
+	f_ovce();
+
+	return 0;
+}
+void a_palindrom() {
+	//a
+	/*char rijec[40];
+	cin >> rijec;
+	int duljina = strlen(rijec);
+	bool palindrom = true;
+	
+	for (int i = 0; i < duljina;i++) {
+		if (rijec[i] != rijec[duljina - i -1]) {
+			palindrom = false;
+		}
+	}
+	
+	if (palindrom==true) {
+		cout << "Rijec je palindrom! :D";
+	}
+	else {
+		cout << "Rijec nije palindrom. :,(";
+	}*/
+
+	//b
+	string rijec;
+	cin >> rijec;
+	int duljina = rijec.length();
+	bool palindrom = true;
+
+	for (int i = 0; i < duljina;i++) {
+		if (rijec[i] != rijec[duljina - i - 1]) {
+			palindrom = false;
+		}
+	}
+
+	if (palindrom == true) {
+		cout << "Rijec je palindrom! :D";
+	}
+	else {
+		cout << "Rijec nije palindrom. :,(";
+	}
+}
+
+void b_rijeci() {
+	string recenica; getline(cin, recenica);
+	string rijec="";
+	
+	for (int i = 0;i < recenica.length();i++) {
+		if (char(recenica[i]) == ' ' || char(recenica[i]) == '.') {
+			cout << rijec << " (" << rijec.length() << ")\n";
+			rijec = "";
+		}
+		else {
+			rijec += recenica[i];
+		}
+	}
+}
+
+void c_samoglasnici() {
+	string abeceda1 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz. ";
+	string abeceda2 = "#DEF#HIJ#LMNOP#RSTUV#XYZAB#def#hij#lmnop#rstuvw#yzab. ";
+
+	string recenica1; getline(cin, recenica1);
+	string recenica2 = "";
+
+	for (int i = 0;i < recenica1.length();i++) {
+		recenica2+=abeceda2[abeceda1.find(recenica1[i])];
+	}
+	cout << recenica2;
+}
+
+void d_cambridge() {
+	string rijec1; cin >> rijec1;
+	string rijec2 = "";
+
+	for (int i = 0;i < rijec1.length();i++) {
+		if (rijec1[i]!='C' && rijec1[i] != 'A' && rijec1[i] != 'M' && rijec1[i] != 'B' && rijec1[i] != 'R' && rijec1[i] != 'I' && rijec1[i] != 'D' && rijec1[i] != 'G' && rijec1[i] != 'E') {
+			rijec2 += rijec1[i];
+		}
+	}
+
+	cout << rijec2;
+}
+
+void e_kratica() {
+	string recenica; getline(cin, recenica);
+	recenica += " ";
+	string kratica = "",rijec = "";
+
+
+	bool prva = true;
+
+	for (int i = 0;i < recenica.length();i++) {
+		if (char(recenica[i]) == ' ') {
+			if (rijec != "i" && rijec != "pa" && rijec != "te" && rijec != "ni" && rijec != "niti" && rijec != "a" && rijec != "ali" && rijec != "nego" && rijec != "no" && rijec != "ili") {
+				kratica += toupper(rijec[0]);
+			}
+			else if (prva == true) {
+				kratica += toupper(rijec[0]);
+			}
+			prva = false;
+			rijec = "";
+		}
+		else {
+			rijec += recenica[i];
+		}
+	}
+	cout << kratica;
+}
+
+void f_ovce() {
+	string mirko; getline(cin, mirko);
+	string ograda="";
+	int ovce = 0;
+	int vukovi = 0;
+
+	for (int i = 0;i < mirko.length();i++) {
+		if (mirko[i] == '#') {
+			if (ovce > vukovi) {
+				ograda += ('O' * ovce);
+			}
+			else {
+				ograda += ('V' * vukovi);
+			}
+			ograda += "#";
+		}
+		else {
+			if (mirko[i] == 'O'); ovce++;
+			if (mirko[i] == 'V'); vukovi++;
+		}
+	}
+	cout << ograda;
+}
